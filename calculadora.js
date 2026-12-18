@@ -48,3 +48,14 @@ function calcular() {
     }
 }
 
+/* Função que faz o navegador falar qualquer texto em voz alta */
+function falar(texto) {
+    /* Cancela a fala anterior para não encavalar se clicar rápido */
+    window.speechSynthesis.cancel();
+
+    var fala = new SpeechSynthesisUtterance(texto);
+    fala.lang = 'pt-BR'; /* Define o idioma como Português do Brasil */
+    fala.rate = 1.2;     /* Velocidade da fala (1.0 é normal, 1.2 é um pouco mais ágil) */
+
+    window.speechSynthesis.speak(fala);
+}
